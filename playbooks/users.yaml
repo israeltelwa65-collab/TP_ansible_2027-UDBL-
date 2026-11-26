@@ -1,0 +1,29 @@
+- name: Gestion des utilisateurs et sécurité SSH
+  hosts: all
+  gather_facts: false
+
+  vars:
+    admin_hash: "$1$salt$HASH_GENERE"
+
+  tasks:
+
+    - name: Création de l'utilisateur administrateur
+      cisco.ios.ios_user:
+        name: admin2
+        privilege: 15
+        hashed_password:
+          type: 5
+          value: "{{ admin_hash }}"
+        state: present
+
+    - name: Activer SSH version 2
+      cisco.ios.ios_config:
+        lines:
+          - ip ssh version 2
+
+    - name: Autoriser uniquement SSH sur les lignes VTY
+      cisco.ios.ios_config:
+        lines:
+          - transport input ssh
+        parents:
+          - line vty 0 4

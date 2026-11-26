@@ -1,0 +1,13 @@
+- name: Configuration des VLANs
+  hosts: switches
+  gather_facts: false
+
+  tasks:
+
+    - name: Créer les VLANs
+      cisco.ios.ios_vlans:
+        config:
+          - vlan_id: "{{ item.id }}"
+            name: "{{ item.name }}"
+        state: merged
+      loop: "{{ vlans }}"

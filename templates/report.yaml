@@ -1,0 +1,11 @@
+- name: Génération du rapport final
+  hosts: localhost
+  gather_facts: true
+
+  tasks:
+
+    - name: Générer le rapport
+      ansible.builtin.template:
+        src: report.md.j2
+        dest: "rapport_{{ ansible_date_time.date }}.md"
+

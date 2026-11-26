@@ -1,0 +1,15 @@
+- name: Configuration des interfaces réseau
+  hosts: routers
+  gather_facts: false
+
+  tasks:
+
+    - name: Configurer les adresses IP
+      cisco.ios.ios_l3_interfaces:
+        config:
+          - name: "{{ item.name }}"
+            ipv4:
+              - address: "{{ item.ip }}"
+        state: merged
+      loop: "{{ interfaces }}"
+      when: interfaces is defined

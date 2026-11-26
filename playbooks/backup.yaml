@@ -1,0 +1,15 @@
+- name: Sauvegarde des configurations réseau
+  hosts: all
+  gather_facts: false
+
+  vars:
+    ts: "{{ lookup('pipe', 'date +%Y%m%d_%H%M') }}"
+
+  tasks:
+
+    - name: Sauvegarder la configuration
+      cisco.ios.ios_config:
+        backup: true
+        backup_options:
+          dir_path: "backups/{{ ts }}"
+          filename: "{{ inventory_hostname }}.cfg"

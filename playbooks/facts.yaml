@@ -1,0 +1,17 @@
+- name: Collecte des informations réseau
+  hosts: all
+  gather_facts: false
+
+  tasks:
+
+    - name: Collecter les facts
+      cisco.ios.ios_facts:
+        gather_subset: min
+
+    - name: Enregistrer les informations
+      ansible.builtin.lineinfile:
+        path: facts.txt
+        create: true
+        line: "{{ inventory_hostname }} {{ ansible_net_version }} {{ ansible_net_serialnum }}"
+      delegate_to: localhost
+      throttle: 1
